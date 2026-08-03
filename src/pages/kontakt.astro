@@ -1,0 +1,9 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+const mapUrl = `https://www.openstreetmap.org/search?query=${encodeURIComponent(`${site.address.street}, ${site.address.postalCode} ${site.address.city}`)}`;
+---
+<BaseLayout title="Kontakt & Anfahrt" description="Kontakt, Öffnungszeiten und Anfahrt zu Kerstins B169er Imbiss & Pension.">
+  <header class="page-hero"><p class="eyebrow">Kontakt</p><h1>Direkt mit Kerstin sprechen</h1><p class="lead">Für Zimmer, Gruppen und Feiern ist die persönliche Abstimmung weiterhin möglich.</p></header>
+  <section class="section section-white"><div class="info-grid"><div class="content"><h2>Kontaktdaten</h2><ul class="contact-list"><li><strong>{site.owner}</strong></li><li>{site.address.street}<br />{site.address.postalCode} {site.address.city}</li><li><a href={`tel:${site.phoneHref}`}>Telefon {site.phoneDisplay}</a></li><li><a href={`tel:${site.mobileHref}`}>Mobil {site.mobileDisplay}</a></li><li><a href={`mailto:${site.email}`}>{site.email}</a></li></ul><div class="hero-actions"><a class="button" href={`tel:${site.phoneHref}`}>Anrufen</a><a class="button button-secondary" href={`mailto:${site.email}?subject=${encodeURIComponent("Anfrage über die neue Website")}`}>E-Mail schreiben</a></div></div><div class="info-card"><h2>Anfahrt</h2><p>{site.directions}</p><a class="button button-secondary" href={mapUrl} rel="noreferrer">Route bei OpenStreetMap</a><div class="divider"></div><h3>Öffnungszeiten</h3>{site.openingHours.map((entry) => <p><strong>{entry.days}</strong><br />{entry.times.join(" · ")}</p>)}</div></div></section>
+</BaseLayout>

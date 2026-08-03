@@ -1,0 +1,23 @@
+---
+interface Props {
+  room: {
+    id: string;
+    name: string;
+    bed: string;
+    guests: number;
+    price: string;
+    facts: readonly string[];
+  };
+}
+const { room } = Astro.props;
+---
+<article class="room-card" id={room.id}>
+  <div class="room-visual" role="img" aria-label={`Fotoplatzhalter für ${room.name}`}><span>Neue Fotos folgen</span></div>
+  <div class="room-content">
+    <p class="eyebrow">Bis {room.guests} Gäste</p>
+    <h3>{room.name}</h3>
+    <p>{room.bed}</p>
+    <ul>{room.facts.map((fact) => <li>{fact}</li>)}</ul>
+    <div class="room-bottom"><strong>{room.price}</strong><a href={`/buchen/?room=${room.id}`}>Termin prüfen</a></div>
+  </div>
+</article>

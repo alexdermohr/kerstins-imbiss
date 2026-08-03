@@ -1,0 +1,12 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import BookingSearch from "../components/BookingSearch.astro";
+import RoomCard from "../components/RoomCard.astro";
+import { rooms } from "../data/rooms";
+---
+<BaseLayout title="Pension & Zimmer" description="Drei Doppelzimmer mit eigenem Bad, Gemeinschaftsküche und Frühstück bei Döbeln.">
+  <header class="page-hero"><p class="eyebrow">Pension bei Döbeln</p><h1>Klein, persönlich und verkehrsgünstig</h1><p class="lead">Drei Doppelzimmer, eigene Bäder, gemeinsame Küche und Frühstück direkt im Haus.</p></header>
+  <div class="booking-band"><BookingSearch /></div>
+  <section class="section section-white"><div class="section-header"><div><p class="eyebrow">Zimmer</p><h2>Die passende Schlafmöglichkeit</h2></div><p>Die dargestellten Preise und Ausstattungsdetails sind der derzeitige Arbeitsstand und werden vor der Freigabe verbindlich bestätigt.</p></div><div class="room-grid">{rooms.map((room) => <RoomCard room={room} />)}</div></section>
+  <section class="section"><div class="content"><h2>Für wen die Pension passt</h2><div class="info-grid"><div class="info-card"><h3>Monteure & Firmen</h3><p>Getrennte Betten in zwei Zimmern, frühes Frühstück und direkte Verkehrsanbindung.</p></div><div class="info-card"><h3>Durchreisende</h3><p>Kurzer Weg von der A14, Essen im Haus und unkomplizierte persönliche Abstimmung.</p></div><div class="info-card"><h3>Familien & Besucher</h3><p>Mehrere Zimmer und eine Gemeinschaftsküche für gemeinsame Aufenthalte.</p></div><div class="info-card"><h3>Komplette Unterkunft</h3><p>Eine gemeinsame Nutzung aller Zimmer als Ferienwohnung ist grundsätzlich möglich; Preis auf Anfrage.</p></div></div><h2>Ausstattung und Regeln</h2><ul><li>Eigenes Bad je Zimmer</li><li>Gemeinschaftsküche</li><li>Frühstück zubuchbar</li><li>Handtücher und Bettwäsche: vor Freigabe bestätigen</li><li>WLAN, Parken, Haustiere sowie Check-in-Zeiten: vor Freigabe bestätigen</li></ul></div></section>
+</BaseLayout>

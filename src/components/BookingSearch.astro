@@ -1,0 +1,27 @@
+<form class="booking-search" action="/buchen/" method="get" data-booking-search>
+  <label>Anreise<input type="date" name="arrival" required data-arrival /></label>
+  <label>Abreise<input type="date" name="departure" required data-departure /></label>
+  <label>Gäste<select name="guests"><option value="1">1 Gast</option><option value="2" selected>2 Gäste</option><option value="3">3 Gäste</option><option value="4">4 Gäste</option><option value="5">5 Gäste</option><option value="6">6 Gäste</option></select></label>
+  <button class="button" type="submit">Verfügbarkeit prüfen</button>
+</form>
+<script>
+  const iso = (date: Date) => date.toISOString().slice(0, 10);
+  document.querySelectorAll<HTMLFormElement>("[data-booking-search]").forEach((form) => {
+    const arrival = form.querySelector<HTMLInputElement>("[data-arrival]");
+    const departure = form.querySelector<HTMLInputElement>("[data-departure]");
+    if (!arrival || !departure) return;
+    const today = new Date();
+    const tomorrow = new Date(today);
+    tomorrow.setDate(today.getDate() + 1);
+    arrival.min = iso(today);
+    departure.min = iso(tomorrow);
+    arrival.value ||= iso(today);
+    departure.value ||= iso(tomorrow);
+    arrival.addEventListener("change", () => {
+      const next = new Date(`${arrival.value}T12:00:00`);
+      next.setDate(next.getDate() + 1);
+      departure.min = iso(next);
+      if (!departure.value || departure.value < departure.min) departure.value = departure.min;
+    });
+  });
+</script>

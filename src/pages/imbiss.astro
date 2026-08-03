@@ -1,0 +1,15 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+const dishes = [
+  ["Regionales Schweineschnitzel", "Preis folgt"],
+  ["Hausgemachte Sülze", "Preis folgt"],
+  ["Frühstück", "ab 10 € – zu bestätigen"],
+  ["Tagesgericht", "wechselnd"],
+];
+---
+<BaseLayout title="Imbiss & Speisekarte" description="Regionale Küche, Frühstück und Gruppenbewirtung direkt an der B169 bei Döbeln.">
+  <header class="page-hero"><p class="eyebrow">Essen an der B169</p><h1>Hausmannskost ohne Umwege</h1><p class="lead">Frühstück, warme Küche und persönliche Bewirtung – für Stammgäste, Durchreisende und Gruppen.</p></header>
+  <section class="section section-white"><div class="section-header"><div><p class="eyebrow">Arbeitsstand</p><h2>Speisekarte</h2></div><p>Die neue Website zeigt Gerichte später als gut lesbaren Webtext. Preise werden einmal zentral gepflegt, nicht als Foto einer Papierkarte.</p></div><div class="menu-grid"><article class="menu-card"><h3>Klassiker</h3><ul class="menu-list">{dishes.map(([dish, price]) => <li><span>{dish}</span><strong>{price}</strong></li>)}</ul></article><article class="menu-card"><h3>Öffnungszeiten</h3>{site.openingHours.map((entry) => <p><strong>{entry.days}</strong><br />{entry.times.join(" · ")}</p>)}</article><article class="menu-card"><h3>Vorbestellen</h3><p>Für Reisegruppen bis 20 Personen sowie kleine Feiern bis etwa 30 Personen.</p><a class="button" href={`tel:${site.phoneHref}`}>Jetzt anrufen</a></article></div></section>
+  <section class="section section-dark"><div class="content"><p class="eyebrow">Feiern & Gruppen</p><h2>Persönlich abstimmen statt Paket von der Stange</h2><p>Familienfeier, Betriebsrunde, Klassentreffen oder Reisegruppe: Kerstin stimmt Essen, Zeit und Umfang direkt mit den Gästen ab.</p><a class="button button-light" href="/kontakt/">Termin anfragen</a></div></section>
+</BaseLayout>
