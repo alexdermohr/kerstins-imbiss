@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import BookingSearch from "../components/BookingSearch.astro";
 import { booking } from "../lib/booking";
 import { rooms } from "../data/rooms";
+import { withBase } from "../lib/url";
 ---
 <BaseLayout title="Zimmer buchen" description="Verfügbarkeit für Kerstins Pension prüfen und Zimmer buchen.">
   <header class="page-hero"><p class="eyebrow">Zimmer finden</p><h1>Verfügbarkeit prüfen</h1><p class="lead">Die Buchungsoberfläche ist technisch vorbereitet. Im Vorschau-Modus werden keine Reservierungen gespeichert.</p></header>
@@ -10,7 +11,7 @@ import { rooms } from "../data/rooms";
   <section class="section section-white">
     {booking.isDemo ? (
       <div class="booking-shell">
-        <div><p class="notice"><strong>Demo-Modus:</strong> Die folgenden Ergebnisse dienen nur der Gestaltung und sind keine Verfügbarkeitszusage.</p><div class="room-grid">{rooms.map((room) => <article class="booking-card"><span class="pill">Demo: verfügbar</span><h2>{room.name}</h2><p>{room.bed} · bis {room.guests} Gäste</p><strong>{room.price}</strong><p><a class="button" href="/kontakt/">Unverbindlich anfragen</a></p></article>)}</div></div>
+        <div><p class="notice"><strong>Demo-Modus:</strong> Die folgenden Ergebnisse dienen nur der Gestaltung und sind keine Verfügbarkeitszusage.</p><div class="room-grid">{rooms.map((room) => <article class="booking-card"><span class="pill">Demo: verfügbar</span><h2>{room.name}</h2><p>{room.bed} · bis {room.guests} Gäste</p><strong>{room.price}</strong><p><a class="button" href={withBase("/kontakt/")}>Unverbindlich anfragen</a></p></article>)}</div></div>
         <aside class="info-card"><h2>Automatisierung</h2><p>Nach Auswahl des PMS ersetzt dessen Buchungsmaschine diesen Demo-Bereich.</p><ul><li>Live-Verfügbarkeit</li><li>automatische Bestätigung</li><li>Storno- und Preisregeln</li><li>späterer Portalabgleich</li></ul></aside>
       </div>
     ) : booking.embedUrl ? (

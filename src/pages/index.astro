@@ -4,6 +4,7 @@ import BookingSearch from "../components/BookingSearch.astro";
 import RoomCard from "../components/RoomCard.astro";
 import { rooms } from "../data/rooms";
 import { site } from "../data/site";
+import { withBase } from "../lib/url";
 ---
 <BaseLayout>
   <section class="hero">
@@ -11,7 +12,7 @@ import { site } from "../data/site";
       <p class="eyebrow">Jahnatal · bei Döbeln · direkt an der B169</p>
       <h1>Gut essen.<span>Persönlich übernachten.</span></h1>
       <p class="lead">Kerstins Imbiss und kleine Pension verbinden regionale Küche, kurze Wege zur A14 und eine Gastgeberin, die ihre Gäste noch persönlich kennt.</p>
-      <div class="hero-actions"><a class="button" href="/buchen/">Zimmer finden</a><a class="button button-secondary" href="/imbiss/">Speisekarte ansehen</a></div>
+      <div class="hero-actions"><a class="button" href={withBase("/buchen/")}>Zimmer finden</a><a class="button button-secondary" href={withBase("/imbiss/")}>Speisekarte ansehen</a></div>
       <p><strong>Frühstück ab 6 Uhr</strong> · eigenes Bad · Gemeinschaftsküche · Kartenzahlung im Imbiss</p>
     </div>
     <aside class="hero-panel">
@@ -30,5 +31,5 @@ import { site } from "../data/site";
     <div class="section-header"><div><p class="eyebrow">Imbiss</p><h2>Regional, bodenständig, früh geöffnet</h2></div><p>Vom Frühstück bis zur warmen Mahlzeit: Kerstin kocht persönlich und richtet nach Absprache auch Gruppen und kleine Feiern aus.</p></div>
     <div class="feature-grid"><article class="feature"><p class="eyebrow">Küche</p><h3>Schnitzel & Hausmannskost</h3><p>Regionale, ehrliche Gerichte statt anonymer Systemgastronomie.</p></article><article class="feature"><p class="eyebrow">Gruppen</p><h3>Reisegruppen bis 20</h3><p>Bewirtung auf Vorbestellung und mit abgestimmtem Ablauf.</p></article><article class="feature"><p class="eyebrow">Feiern</p><h3>Bis etwa 30 Personen</h3><p>Familien-, Betriebsfeiern und Klassentreffen nach Vereinbarung.</p></article></div>
   </section>
-  <section class="section section-white"><div class="info-grid"><div class="content"><p class="eyebrow">Lage</p><h2>Direkt an B169 und A14</h2><p>{site.directions}</p><a class="button button-secondary" href="/kontakt/">Anfahrt & Kontakt</a></div><div class="info-card"><h3>Aktuelle Öffnungszeiten</h3>{site.openingHours.map((entry) => <p><strong>{entry.days}</strong><br />{entry.times.join(" · ")}</p>)}<p class="notice">Öffnungszeiten und Preise werden vor der Produktionsfreigabe nochmals mit Kerstin abgeglichen.</p></div></div></section>
+  <section class="section section-white"><div class="info-grid"><div class="content"><p class="eyebrow">Lage</p><h2>Direkt an B169 und A14</h2><p>{site.directions}</p><a class="button button-secondary" href={withBase("/kontakt/")}>Anfahrt & Kontakt</a></div><div class="info-card"><h3>Aktuelle Öffnungszeiten</h3>{site.openingHours.map((entry) => <p><strong>{entry.days}</strong><br />{entry.times.join(" · ")}</p>)}<p class="notice">Öffnungszeiten und Preise werden vor der Produktionsfreigabe nochmals mit Kerstin abgeglichen.</p></div></div></section>
 </BaseLayout>

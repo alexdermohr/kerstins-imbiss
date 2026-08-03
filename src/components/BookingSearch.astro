@@ -1,4 +1,7 @@
-<form class="booking-search" action="/buchen/" method="get" data-booking-search>
+---
+import { withBase } from "../lib/url";
+---
+<form class="booking-search" action={withBase("/buchen/")} method="get" data-booking-search>
   <label>Anreise<input type="date" name="arrival" required data-arrival /></label>
   <label>Abreise<input type="date" name="departure" required data-departure /></label>
   <label>Gäste<select name="guests"><option value="1">1 Gast</option><option value="2" selected>2 Gäste</option><option value="3">3 Gäste</option><option value="4">4 Gäste</option><option value="5">5 Gäste</option><option value="6">6 Gäste</option></select></label>

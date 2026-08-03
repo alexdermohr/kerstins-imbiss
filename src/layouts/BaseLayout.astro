@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import { site } from "../data/site";
+import { withBase } from "../lib/url";
 
 interface Props {
   title?: string;
@@ -18,11 +19,11 @@ const isPreview = (import.meta.env.PUBLIC_SITE_MODE || "preview") !== "productio
 const canonical = new URL(canonicalPath, siteUrl);
 const fullTitle = title === site.name ? title : `${title} | ${site.shortName}`;
 const navigation = [
-  ["Start", "/"],
-  ["Pension", "/pension/"],
-  ["Imbiss", "/imbiss/"],
-  ["Buchen", "/buchen/"],
-  ["Kontakt", "/kontakt/"],
+  ["Start", withBase("/")],
+  ["Pension", withBase("/pension/")],
+  ["Imbiss", withBase("/imbiss/")],
+  ["Buchen", withBase("/buchen/")],
+  ["Kontakt", withBase("/kontakt/")],
 ];
 const schema = {
   "@context": "https://schema.org",
@@ -48,7 +49,7 @@ const schema = {
     <meta name="description" content={description} />
     <meta name="theme-color" content="#244b36" />
     {isPreview && <meta name="robots" content="noindex,nofollow" />}
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={withBase("/favicon.svg")} type="image/svg+xml" />
     <link rel="canonical" href={canonical} />
     <title>{fullTitle}</title>
     <script type="application/ld+json" set:html={JSON.stringify(schema)}></script>
@@ -57,7 +58,7 @@ const schema = {
     <a class="skip-link" href="#inhalt">Zum Inhalt</a>
     {isPreview && <div class="preview-bar">Vorschau – noch keine verbindliche Buchungsseite</div>}
     <header class="site-header">
-      <a class="brand" href="/" aria-label="Startseite">
+      <a class="brand" href={withBase("/")} aria-label="Startseite">
         <span class="brand-mark">K</span>
         <span><strong>Kerstins B169er</strong><small>Imbiss & Pension bei Döbeln</small></span>
       </a>
@@ -70,7 +71,7 @@ const schema = {
     <footer class="site-footer">
       <div><strong>{site.name}</strong><br />{site.address.street}, {site.address.postalCode} {site.address.city}</div>
       <div><a href={`tel:${site.phoneHref}`}>{site.phoneDisplay}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></div>
-      <div><a href="/impressum/">Impressum</a><br /><a href="/datenschutz/">Datenschutz</a></div>
+      <div><a href={withBase("/impressum/")}>Impressum</a><br /><a href={withBase("/datenschutz/")}>Datenschutz</a></div>
     </footer>
   </body>
 </html>
