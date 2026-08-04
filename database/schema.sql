@@ -1,4 +1,4 @@
-PRAGMA foreign_keys = ON;
+-- Cloudflare D1 enforces foreign keys by default.
 
 CREATE TABLE IF NOT EXISTS reservations (
   id TEXT PRIMARY KEY,
@@ -15,7 +15,8 @@ CREATE TABLE IF NOT EXISTS reservations (
   guest_email TEXT NOT NULL,
   guest_phone TEXT NOT NULL DEFAULT '',
   guest_message TEXT NOT NULL DEFAULT '',
-  created_at TEXT NOT NULL
+  created_at TEXT NOT NULL,
+  expires_at TEXT
 );
 
 CREATE TABLE IF NOT EXISTS room_nights (
@@ -32,6 +33,12 @@ WHEN NEW.status = 'cancelled' AND OLD.status <> 'cancelled'
 BEGIN
   DELETE FROM room_nights WHERE reservation_id = NEW.id;
 END;
+
+CREATE INDEX IF NOT EXISTS room_nights_night_idx
+  ON room_nights(night);
+
+CREATE INDEX IF NOT EXISTS reservations_status_expiry_idx
+  ON reservations(status, expires_at);
 
 CREATE INDEX IF NOT EXISTS reservations_status_arrival_idx
   ON reservations(status, arrival);

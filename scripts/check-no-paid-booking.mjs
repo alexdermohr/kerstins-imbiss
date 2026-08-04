@@ -6,6 +6,7 @@ const roots = [
   "functions",
   "database",
   "docs",
+  "public",
   ".github",
   "README.md",
   "COST-POLICY.md",
@@ -19,6 +20,9 @@ const forbidden = [
   "air" + "bnb",
   "PUBLIC_BOOKING_" + "URL",
   "PUBLIC_BOOKING_" + "EMBED_URL",
+  "str" + "ipe",
+  "pay" + "pal",
+  "mol" + "lie",
 ];
 
 async function files(path) {
