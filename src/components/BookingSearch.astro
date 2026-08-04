@@ -1,0 +1,51 @@
+---
+import { withBase } from "../lib/url";
+---
+<form class="booking-search" action={withBase("/buchen/")} method="get" data-booking-search>
+  <label>Anreise<input type="date" name="arrival" required data-arrival /></label>
+  <label>Abreise<input type="date" name="departure" required data-departure /></label>
+  <label>Gäste<select name="guests"><option value="1">1 Gast</option><option value="2" selected>2 Gäste</option><option value="3">3 Gäste</option><option value="4">4 Gäste</option><option value="5">5 Gäste</option><option value="6">6 Gäste</option></select></label>
+  <button class="button" type="submit">Verfügbarkeit prüfen</button>
+</form>
+<script>
+  const pad = (value: number) => String(value).padStart(2, "0");
+  const localDateValue = (date: Date) => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+  const parseLocalDate = (value: string) => new Date(`${value}T12:00:00`);
+  const isDateValue = (value: string | null): value is string => {
+    if (!value || !/^\d{4}-\d{2}-\d{2}$/u.test(value)) return false;
+    const parsed = parseLocalDate(value);
+    return !Number.isNaN(parsed.valueOf()) && localDateValue(parsed) === value;
+  };
+
+  document.querySelectorAll<HTMLFormElement>("[data-booking-search]").forEach((form) => {
+    const arrival = form.querySelector<HTMLInputElement>("[data-arrival]");
+    const departure = form.querySelector<HTMLInputElement>("[data-departure]");
+    if (!arrival || !departure) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const today = new Date();
+    const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1, 12);
+    const todayValue = localDateValue(today);
+    const requestedArrival = params.get("arrival");
+    const requestedDeparture = params.get("departure");
+    arrival.min = todayValue;
+    arrival.value = isDateValue(requestedArrival) && requestedArrival >= todayValue ? requestedArrival : todayValue;
+    departure.value = isDateValue(requestedDeparture) ? requestedDeparture : localDateValue(tomorrow);
+
+    const updateDepartureBounds = () => {
+      const selected = parseLocalDate(arrival.value);
+      const minimum = new Date(selected);
+      minimum.setDate(selected.getDate() + 1);
+      const maximum = new Date(selected);
+      maximum.setDate(selected.getDate() + 31);
+      departure.min = localDateValue(minimum);
+      departure.max = localDateValue(maximum);
+      if (!departure.value || departure.value < departure.min || departure.value > departure.max) {
+        departure.value = departure.min;
+      }
+    };
+
+    updateDepartureBounds();
+    arrival.addEventListener("change", updateDepartureBounds);
+  });
+</script>

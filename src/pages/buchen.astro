@@ -1,0 +1,146 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import BookingSearch from "../components/BookingSearch.astro";
+import { booking } from "../lib/booking";
+import { rooms } from "../data/rooms";
+import { withBase } from "../lib/url";
+const apiUrl = withBase("/api/reservations");
+---
+<BaseLayout title="Direkt buchen" description="Zimmer provisionsfrei direkt bei Kerstins Pension reservieren.">
+  <header class="page-hero"><p class="eyebrow">Ohne Vermittler</p><h1>Direkt bei Kerstin buchen</h1><p class="lead">Keine Provision, kein fremdes Buchungsfenster und keine Online-Zahlungsdaten. Zahlung per Überweisung oder vor Ort.</p></header>
+  {booking.mode === "off" ? (
+    <section class="section section-white"><div class="content"><h2>Direkt anfragen</h2><p><a class="button" href={withBase("/kontakt/")}>Telefon und E-Mail</a></p></div></section>
+  ) : (
+    <>
+      <div class="booking-band"><BookingSearch /></div>
+      <section class="section section-white">
+        {booking.isDemo && <p class="notice"><strong>Vorschau:</strong> Es wird nichts gespeichert und keine echte Verfügbarkeit zugesagt.</p>}
+        <noscript><p class="notice"><strong>JavaScript ist deaktiviert.</strong> Bitte Zimmer telefonisch oder per E-Mail über die <a href={withBase("/kontakt/")}>Kontaktseite</a> anfragen.</p></noscript>
+        <p id="booking-status" class="notice" role="status" aria-live="polite">Bitte Reisedaten prüfen.</p>
+        <div class="booking-shell">
+          <div id="booking-rooms" class="room-grid">
+            {rooms.map((room) => <label class="booking-card"><input type="checkbox" value={room.id} disabled /><span class="pill">Noch nicht geprüft</span><h2>{room.name}</h2><p>{room.bed} · bis {room.guests} Gäste</p><strong>{room.price}</strong></label>)}
+          </div>
+          <aside class="info-card">
+            <h2>Reservierungsdaten</h2>
+            <form id="reservation-form">
+              <input type="hidden" name="arrival" /><input type="hidden" name="departure" /><input type="hidden" name="guests" /><input type="hidden" name="formStartedAt" /><input type="hidden" name="idempotencyKey" />
+              <label class="honeypot-field" aria-hidden="true">Zusatzangabe<input name="reservationContext" tabindex="-1" autocomplete="off" inputmode="none" /></label>
+              <p><label>Name<br /><input name="name" required minlength="2" maxlength="100" autocomplete="name" /></label></p>
+              <p><label>E-Mail<br /><input name="email" type="email" required maxlength="180" autocomplete="email" /></label></p>
+              <p><label>Telefon, optional<br /><input name="phone" maxlength="60" autocomplete="tel" /></label></p>
+              <p><label><input name="breakfast" type="checkbox" /> Frühstück dazubuchen</label></p>
+              <p><label>Nachricht, optional<br /><textarea name="message" rows="4" maxlength="1000"></textarea></label></p>
+              <button class="button" type="submit" disabled>Reservierungsanfrage senden</button>
+            </form>
+            <p>Die Summe ist zunächst eine Schätzung. Die Anfrage ist erst nach Kerstins Bestätigung verbindlich und läuft ohne Bestätigung automatisch ab.</p>
+          </aside>
+        </div>
+      </section>
+    </>
+  )}
+</BaseLayout>
+{booking.mode !== "off" && (
+<script is:inline define:vars={{ mode: booking.mode, apiUrl }}>
+  const searchForm = document.querySelector("[data-booking-search]");
+  const reservationForm = document.querySelector("#reservation-form");
+  const status = document.querySelector("#booking-status");
+  const roomContainer = document.querySelector("#booking-rooms");
+  const submit = reservationForm?.querySelector('button[type="submit"]');
+  const hidden = (name, value) => {
+    const input = reservationForm?.querySelector(`input[name="${name}"]`);
+    if (input) input.value = value;
+  };
+  const friendlyError = (error, fallback) => {
+    if (error instanceof TypeError) return "Die Verbindung ist fehlgeschlagen. Bitte Netz prüfen oder telefonisch anfragen.";
+    return error instanceof Error && error.message ? error.message : fallback;
+  };
+  const readJson = async (response) => {
+    try { return await response.json(); }
+    catch { throw new Error("Die Serverantwort war unlesbar. Bitte später erneut versuchen."); }
+  };
+  const resetAvailability = () => {
+    roomContainer?.querySelectorAll("label").forEach((card) => {
+      const input = card.querySelector("input");
+      const pill = card.querySelector(".pill");
+      if (input) { input.checked = false; input.disabled = true; }
+      if (pill) pill.textContent = "Noch nicht geprüft";
+    });
+    if (submit) submit.disabled = true;
+  };
+
+  hidden("formStartedAt", String(Date.now()));
+  hidden("idempotencyKey", crypto.randomUUID().replaceAll("-", ""));
+
+  const showRooms = (available, suggested) => {
+    const suggestion = new Set(suggested);
+    roomContainer?.querySelectorAll("label").forEach((card) => {
+      const input = card.querySelector("input");
+      const pill = card.querySelector(".pill");
+      const room = available.find((item) => item.id === input?.value);
+      if (!input || !pill || !room) return;
+      input.disabled = !room.available;
+      input.checked = room.available && suggestion.has(room.id);
+      pill.textContent = room.available ? "Frei" : "Belegt";
+    });
+  };
+
+  async function check(values) {
+    resetAvailability();
+    hidden("arrival", values.arrival); hidden("departure", values.departure); hidden("guests", values.guests);
+    if (mode === "demo") {
+      const available = Array.from(roomContainer?.querySelectorAll("input") || []).map((input) => ({ id: input.value, available: true }));
+      showRooms(available, available.slice(0, Math.ceil(Number(values.guests) / 2)).map((room) => room.id));
+      status.textContent = "Vorschau: Es wird nichts gespeichert.";
+      if (submit) submit.disabled = false;
+      return;
+    }
+    status.textContent = "Verfügbarkeit wird geprüft …";
+    const response = await fetch(`${apiUrl}?${new URLSearchParams(values)}`);
+    const data = await readJson(response);
+    if (!response.ok || !data.ok) throw new Error(data.error || "Prüfung fehlgeschlagen.");
+    showRooms(data.rooms, data.suggestedRoomIds);
+    status.textContent = data.canAccommodate ? `${data.nights} Nächte: passende Zimmer sind frei.` : "Nicht genug Zimmer frei.";
+    if (submit) submit.disabled = !data.canAccommodate;
+  }
+
+  searchForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    check(Object.fromEntries(new FormData(searchForm))).catch((error) => {
+      resetAvailability();
+      status.textContent = friendlyError(error, "Die Verfügbarkeit konnte nicht geprüft werden.");
+    });
+  });
+
+  reservationForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (mode === "demo") { status.textContent = "Vorschau abgeschlossen: nichts gespeichert."; return; }
+    const data = new FormData(reservationForm);
+    const payload = {
+      arrival: data.get("arrival"), departure: data.get("departure"), guests: Number(data.get("guests")),
+      roomIds: Array.from(roomContainer?.querySelectorAll("input:checked") || []).map((input) => input.value),
+      breakfast: data.get("breakfast") === "on", reservationContext: data.get("reservationContext"),
+      formStartedAt: Number(data.get("formStartedAt")), idempotencyKey: data.get("idempotencyKey"),
+      guest: { name: data.get("name"), email: data.get("email"), phone: data.get("phone"), message: data.get("message") },
+    };
+    let recheckRequired = false;
+    submit.disabled = true; status.textContent = "Reservierungsanfrage wird gespeichert …";
+    try {
+      const response = await fetch(apiUrl, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
+      const result = await readJson(response);
+      if (response.status === 409) { resetAvailability(); recheckRequired = true; }
+      if (!response.ok || !result.ok) throw new Error(result.error || "Reservierung fehlgeschlagen.");
+      const amount = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(result.estimatedTotalCents / 100);
+      const expiry = result.expiresAt ? new Date(result.expiresAt).toLocaleString("de-DE", { dateStyle: "medium", timeStyle: "short" }) : "";
+      status.textContent = `Referenz ${result.reference} · Anfrage gespeichert · geschätzt ${amount}${expiry ? ` · vorgemerkt bis ${expiry}` : ""}.`;
+      reservationForm.reset();
+      resetAvailability();
+      hidden("idempotencyKey", crypto.randomUUID().replaceAll("-", ""));
+      hidden("formStartedAt", String(Date.now()));
+    } catch (error) {
+      status.textContent = friendlyError(error, "Die Reservierungsanfrage konnte nicht gespeichert werden.");
+      if (submit && !recheckRequired) submit.disabled = false;
+    }
+  });
+</script>
+)}

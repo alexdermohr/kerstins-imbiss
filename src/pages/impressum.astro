@@ -1,0 +1,7 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+---
+<BaseLayout title="Impressum">
+  <section class="section section-white"><div class="content"><p class="eyebrow">Rechtliches</p><h1>Impressum</h1><p><strong>{site.owner}</strong><br />{site.name}<br />{site.address.street}<br />{site.address.postalCode} {site.address.city}</p><p>Telefon: <a href={`tel:${site.phoneHref}`}>{site.phoneDisplay}</a><br />E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a></p><p>Inhaltlich verantwortlich: {site.owner}</p><p class="notice"><strong>Vorschauhinweis:</strong> Rechtsform, zuständige Aufsicht, Steuerangaben und weitere Pflichtangaben werden vor der Produktionsfreigabe anhand der Betriebsunterlagen geprüft und ergänzt. Die bisherige Angabe wird nicht ungeprüft übernommen.</p></div></section>
+</BaseLayout>

@@ -1,0 +1,7 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+---
+<BaseLayout title="Datenschutz">
+  <section class="section section-white"><div class="content"><p class="eyebrow">Rechtliches</p><h1>Datenschutz</h1><p>Verantwortlich für die Verarbeitung personenbezogener Daten ist {site.owner}, {site.address.street}, {site.address.postalCode} {site.address.city}. Kontakt: <a href={`mailto:${site.email}`}>{site.email}</a>.</p><h2>Vorschauwebsite</h2><p>Diese Vorschau setzt keine Werbe-Cookies und bindet keine externe Karte automatisch ein. Der Kartenlink wird erst nach einem bewussten Klick geöffnet.</p><h2>Direktbuchung</h2><p>Im Demo-Modus werden keine Buchungs- oder Gästedaten gespeichert. Im späteren Direktbetrieb werden Reisedaten, ausgewählte Zimmer, Name, E-Mail, optional Telefon und Nachricht ausschließlich zur Bearbeitung der Reservierungsanfrage in der betriebseigenen Buchungsdatenbank gespeichert. Karten-, Konto- und Ausweisdaten werden nicht erhoben. Unbestätigte Anfragen laufen automatisch ab; Aufbewahrungs- und Löschfristen werden vor Produktionsfreigabe verbindlich festgelegt.</p><h2>Hosting</h2><p>Der Hostinganbieter verarbeitet technisch notwendige Zugriffsdaten und betreibt die Buchungsdatenbank. Auftragsverarbeitung, Datenstandorte und konkrete Fristen werden vor Produktionsfreigabe abschließend dokumentiert.</p><p class="notice">Dieser Text ist ein technischer Arbeitsstand und keine abschließend geprüfte Rechtsberatung.</p></div></section>
+</BaseLayout>
