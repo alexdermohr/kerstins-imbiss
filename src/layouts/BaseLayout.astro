@@ -18,18 +18,23 @@ const siteUrl = import.meta.env.PUBLIC_SITE_URL || "https://example.invalid";
 const isPreview = (import.meta.env.PUBLIC_SITE_MODE || "preview") !== "production";
 const canonical = new URL(canonicalPath, siteUrl);
 const fullTitle = title === site.name ? title : `${title} | ${site.shortName}`;
+const imageUrl = new URL(withBase("/images/betrieb.webp"), siteUrl);
 const navigation = [
-  ["Start", withBase("/")],
-  ["Pension", withBase("/pension/")],
-  ["Imbiss", withBase("/imbiss/")],
-  ["Buchen", withBase("/buchen/")],
-  ["Kontakt", withBase("/kontakt/")],
+  { label: "Start", href: withBase("/") },
+  { label: "Pension", href: withBase("/pension/") },
+  { label: "Imbiss", href: withBase("/imbiss/") },
+  { label: "Direkt buchen", href: withBase("/buchen/") },
+  { label: "Kontakt", href: withBase("/kontakt/") },
 ];
+const currentPath = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const isActive = (href: string) => href === withBase("/") ? currentPath === href : currentPath.startsWith(href);
 const schema = {
   "@context": "https://schema.org",
   "@type": ["Restaurant", "LodgingBusiness"],
   name: site.name,
   description: site.description,
+  image: imageUrl.toString(),
+  foundingDate: String(site.founded),
   telephone: site.phoneHref,
   email: site.email,
   address: {
@@ -47,8 +52,15 @@ const schema = {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#244b36" />
+    <meta name="theme-color" content="#17372a" />
+    <meta name="color-scheme" content="light" />
     {isPreview && <meta name="robots" content="noindex,nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
     <link rel="icon" href={withBase("/favicon.svg")} type="image/svg+xml" />
     <link rel="canonical" href={canonical} />
     <title>{fullTitle}</title>
@@ -56,22 +68,41 @@ const schema = {
   </head>
   <body>
     <a class="skip-link" href="#inhalt">Zum Inhalt</a>
-    {isPreview && <div class="preview-bar">Vorschau – noch keine verbindliche Buchungsseite</div>}
+    {isPreview && <div class="preview-bar">Vorschau · Inhalte und Preise werden vor Veröffentlichung bestätigt</div>}
+    <div class="utility-bar">
+      <span>Direkt an der B169 · ca. 3 km von der A14, Döbeln-Nord</span>
+      <a href={`tel:${site.phoneHref}`}>Telefon {site.phoneDisplay}</a>
+    </div>
     <header class="site-header">
-      <a class="brand" href={withBase("/")} aria-label="Startseite">
-        <span class="brand-mark">K</span>
-        <span><strong>Kerstins B169er</strong><small>Imbiss & Pension bei Döbeln</small></span>
+      <a class="brand" href={withBase("/")} aria-label={`${site.shortName} – Startseite`}>
+        <span class="brand-seal" aria-hidden="true"><strong>K</strong><small>B169</small></span>
+        <span class="brand-copy"><strong>Kerstins B169er</strong><small>Imbiss & Pension bei Döbeln</small></span>
       </a>
-      <nav aria-label="Hauptnavigation">
-        {navigation.map(([label, href]) => <a href={href}>{label}</a>)}
+      <nav class="desktop-nav" aria-label="Hauptnavigation">
+        {navigation.map((item) => <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a>)}
       </nav>
-      <a class="button button-small" href={`tel:${site.phoneHref}`}>Anrufen</a>
+      <a class="button button-small header-cta" href={withBase("/buchen/")}>Zimmer finden</a>
+      <details class="mobile-menu">
+        <summary aria-label="Navigation öffnen"><span></span><span></span><span></span></summary>
+        <nav aria-label="Mobile Navigation">
+          {navigation.map((item) => <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a>)}
+          <a href={`tel:${site.phoneHref}`}>Jetzt anrufen</a>
+        </nav>
+      </details>
     </header>
     <main id="inhalt"><slot /></main>
     <footer class="site-footer">
-      <div><strong>{site.name}</strong><br />{site.address.street}, {site.address.postalCode} {site.address.city}</div>
-      <div><a href={`tel:${site.phoneHref}`}>{site.phoneDisplay}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></div>
-      <div><a href={withBase("/impressum/")}>Impressum</a><br /><a href={withBase("/datenschutz/")}>Datenschutz</a></div>
+      <div class="footer-brand">
+        <a class="brand brand-footer" href={withBase("/")}>
+          <span class="brand-seal" aria-hidden="true"><strong>K</strong><small>B169</small></span>
+          <span class="brand-copy"><strong>Kerstins B169er</strong><small>Imbiss & Pension</small></span>
+        </a>
+        <p>Persönlich übernachten und bodenständig essen – direkt an B169 und A14 bei Döbeln.</p>
+      </div>
+      <div><h2>Kontakt</h2><p>{site.owner}<br />{site.address.street}<br />{site.address.postalCode} {site.address.city}</p><p><a href={`tel:${site.phoneHref}`}>{site.phoneDisplay}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p></div>
+      <div><h2>Öffnungszeiten</h2><p><strong>Mo–Do</strong><br />06:00–13:30 · 16:00–22:00</p><p><strong>Fr</strong><br />06:00–13:30</p></div>
+      <div><h2>Direkt weiter</h2><p><a href={withBase("/pension/")}>Pension</a><br /><a href={withBase("/imbiss/")}>Imbiss</a><br /><a href={withBase("/kontakt/")}>Anfahrt</a><br /><a href={withBase("/impressum/")}>Impressum</a><br /><a href={withBase("/datenschutz/")}>Datenschutz</a></p></div>
+      <p class="footer-bottom">© {new Date().getFullYear()} {site.owner} · Direktbuchung ohne Vermittlungsprovision</p>
     </footer>
   </body>
 </html>

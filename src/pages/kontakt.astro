@@ -1,9 +1,27 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { site } from "../data/site";
+import { withBase } from "../lib/url";
 const mapUrl = `https://www.openstreetmap.org/search?query=${encodeURIComponent(`${site.address.street}, ${site.address.postalCode} ${site.address.city}`)}`;
 ---
 <BaseLayout title="Kontakt & Anfahrt" description="Kontakt, Öffnungszeiten und Anfahrt zu Kerstins B169er Imbiss & Pension.">
-  <header class="page-hero"><p class="eyebrow">Kontakt</p><h1>Direkt mit Kerstin sprechen</h1><p class="lead">Für Zimmer, Gruppen und Feiern ist die persönliche Abstimmung weiterhin möglich.</p></header>
-  <section class="section section-white"><div class="info-grid"><div class="content"><h2>Kontaktdaten</h2><ul class="contact-list"><li><strong>{site.owner}</strong></li><li>{site.address.street}<br />{site.address.postalCode} {site.address.city}</li><li><a href={`tel:${site.phoneHref}`}>Telefon {site.phoneDisplay}</a></li><li><a href={`tel:${site.mobileHref}`}>Mobil {site.mobileDisplay}</a></li><li><a href={`mailto:${site.email}`}>{site.email}</a></li></ul><div class="hero-actions"><a class="button" href={`tel:${site.phoneHref}`}>Anrufen</a><a class="button button-secondary" href={`mailto:${site.email}?subject=${encodeURIComponent("Anfrage über die neue Website")}`}>E-Mail schreiben</a></div></div><div class="info-card"><h2>Anfahrt</h2><p>{site.directions}</p><a class="button button-secondary" href={mapUrl} rel="noreferrer">Route bei OpenStreetMap</a><div class="divider"></div><h3>Öffnungszeiten</h3>{site.openingHours.map((entry) => <p><strong>{entry.days}</strong><br />{entry.times.join(" · ")}</p>)}</div></div></section>
+  <header class="page-mast page-mast-contact">
+    <div class="page-mast-copy"><p class="eyebrow">Kontakt</p><h1>Direkt mit Kerstin sprechen</h1><p class="lead">Zimmer, Gruppen, Feiern oder eine kurze Frage: persönlich geht es hier am schnellsten.</p><div class="hero-actions"><a class="button" href={`tel:${site.phoneHref}`}>Jetzt anrufen</a><a class="button button-ghost-dark" href={`mailto:${site.email}?subject=${encodeURIComponent("Anfrage über die neue Website")}`}>E-Mail schreiben</a></div></div>
+    <div class="page-mast-media"><img src={withBase("/images/terrasse.webp")} alt="Blumen und Terrasse bei Kerstins Imbiss" width="1013" height="1800" fetchpriority="high" /><span class="image-label">Willkommen in Jahnatal</span></div>
+  </header>
+
+  <section class="section contact-section">
+    <div class="contact-cards">
+      <a class="contact-card" href={`tel:${site.phoneHref}`}><span>Telefon</span><strong>{site.phoneDisplay}</strong><small>Imbiss, Zimmer und Gruppen</small></a>
+      <a class="contact-card" href={`tel:${site.mobileHref}`}><span>Mobil</span><strong>{site.mobileDisplay}</strong><small>für direkte Rückfragen</small></a>
+      <a class="contact-card" href={`mailto:${site.email}`}><span>E-Mail</span><strong>{site.email}</strong><small>für ausführliche Anfragen</small></a>
+    </div>
+  </section>
+
+  <section class="section route-section">
+    <div class="route-card"><p class="eyebrow">Anfahrt</p><h2>{site.address.street}<br />{site.address.postalCode} {site.address.city}</h2><p>{site.directions}</p><div class="route-steps"><span>1</span><p>A14 an der Abfahrt <strong>Döbeln-Nord</strong> verlassen.</p><span>2</span><p>Richtung Riesa auf die <strong>B169</strong> fahren.</p><span>3</span><p>Nach etwa drei Kilometern liegt der Betrieb <strong>rechts</strong>.</p></div><a class="button button-secondary" href={mapUrl} rel="noreferrer">Route bei OpenStreetMap öffnen</a></div>
+    <aside class="hours-card hours-card-large"><p class="eyebrow">Öffnungszeiten</p><h2>Imbiss</h2>{site.openingHours.map((entry) => <div class="hours-row"><strong>{entry.days}</strong><span>{entry.times.join(" · ")}</span></div>)}<div class="divider"></div><h3>Pension & Gruppen</h3><p>Check-in, Frühstück und Gruppenbewirtung werden persönlich vereinbart.</p></aside>
+  </section>
+
+  <section class="section direct-cta"><div><p class="eyebrow">Übernachten?</p><h2>Reisedaten direkt prüfen</h2><p>Die Anfrage bleibt provisionsfrei und wird von Kerstin persönlich bestätigt.</p></div><a class="button button-light" href={withBase("/buchen/")}>Zimmer anfragen</a></section>
 </BaseLayout>
