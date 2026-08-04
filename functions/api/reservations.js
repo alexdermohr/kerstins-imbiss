@@ -64,9 +64,9 @@ function safeText(value, max) {
   return typeof value === "string" ? value.trim().replace(/\s+/gu, " ").slice(0, max) : "";
 }
 
-function sameOrigin(request) {
+export function sameOrigin(request) {
   const origin = request.headers.get("origin");
-  return !origin || origin === new URL(request.url).origin;
+  return origin === new URL(request.url).origin;
 }
 
 export async function onRequestGet({ request, env }) {

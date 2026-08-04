@@ -22,7 +22,7 @@ import { withBase } from "../lib/url";
           <aside class="info-card">
             <h2>Reservierungsdaten</h2>
             <form id="reservation-form">
-              <input type="hidden" name="arrival" /><input type="hidden" name="departure" /><input type="hidden" name="guests" /><input type="hidden" name="formStartedAt" />
+              <input type="hidden" name="arrival" /><input type="hidden" name="departure" /><input type="hidden" name="guests" /><input type="hidden" name="formStartedAt" /><input type="hidden" name="idempotencyKey" />
               <label hidden>Website<input name="website" tabindex="-1" autocomplete="off" /></label>
               <p><label>Name<br /><input name="name" required minlength="2" maxlength="100" /></label></p>
               <p><label>E-Mail<br /><input name="email" type="email" required maxlength="180" /></label></p>
@@ -39,7 +39,7 @@ import { withBase } from "../lib/url";
   )}
 </BaseLayout>
 {booking.mode !== "off" && (
-<script define:vars={{ mode: booking.mode }}>
+<script is:inline define:vars={{ mode: booking.mode }}>
   const searchForm = document.querySelector("[data-booking-search]");
   const reservationForm = document.querySelector("#reservation-form");
   const status = document.querySelector("#booking-status");
@@ -50,6 +50,7 @@ import { withBase } from "../lib/url";
     if (input) input.value = value;
   };
   hidden("formStartedAt", String(Date.now()));
+  hidden("idempotencyKey", crypto.randomUUID().replaceAll("-", ""));
 
   const showRooms = (available, suggested) => {
     const suggestion = new Set(suggested);
@@ -95,7 +96,7 @@ import { withBase } from "../lib/url";
       arrival: data.get("arrival"), departure: data.get("departure"), guests: Number(data.get("guests")),
       roomIds: Array.from(roomContainer?.querySelectorAll("input:checked") || []).map((input) => input.value),
       breakfast: data.get("breakfast") === "on", website: data.get("website"),
-      formStartedAt: Number(data.get("formStartedAt")), idempotencyKey: crypto.randomUUID().replaceAll("-", ""),
+      formStartedAt: Number(data.get("formStartedAt")), idempotencyKey: data.get("idempotencyKey"),
       guest: { name: data.get("name"), email: data.get("email"), phone: data.get("phone"), message: data.get("message") },
     };
     submit.disabled = true; status.textContent = "Reservierung wird gespeichert …";
@@ -106,6 +107,8 @@ import { withBase } from "../lib/url";
       const amount = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(result.estimatedTotalCents / 100);
       status.textContent = `Referenz ${result.reference} · Status ${result.status} · geschätzt ${amount}.`;
       reservationForm.reset();
+      hidden("idempotencyKey", crypto.randomUUID().replaceAll("-", ""));
+      hidden("formStartedAt", String(Date.now()));
     } catch (error) {
       status.textContent = error.message;
       submit.disabled = false;

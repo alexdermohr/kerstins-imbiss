@@ -52,7 +52,7 @@ const schema = {
     <link rel="icon" href={withBase("/favicon.svg")} type="image/svg+xml" />
     <link rel="canonical" href={canonical} />
     <title>{fullTitle}</title>
-    <script type="application/ld+json" set:html={JSON.stringify(schema)}></script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)}></script>
   </head>
   <body>
     <a class="skip-link" href="#inhalt">Zum Inhalt</a>

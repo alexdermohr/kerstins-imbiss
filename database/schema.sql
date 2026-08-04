@@ -26,5 +26,12 @@ CREATE TABLE IF NOT EXISTS room_nights (
   FOREIGN KEY (reservation_id) REFERENCES reservations(id) ON DELETE CASCADE
 );
 
+CREATE TRIGGER IF NOT EXISTS reservations_release_room_nights
+AFTER UPDATE OF status ON reservations
+WHEN NEW.status = 'cancelled' AND OLD.status <> 'cancelled'
+BEGIN
+  DELETE FROM room_nights WHERE reservation_id = NEW.id;
+END;
+
 CREATE INDEX IF NOT EXISTS reservations_status_arrival_idx
   ON reservations(status, arrival);
