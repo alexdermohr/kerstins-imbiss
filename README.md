@@ -1,45 +1,44 @@
 # Kerstins B169er Imbiss & Pension
 
-Öffentlicher Neuentwurf für Kerstins Imbiss und Pension in Jahnatal bei Döbeln.
+Öffentlicher, provisionsfreier Neuentwurf für Kerstins Imbiss und Pension bei Döbeln.
 
-## Vorschau
+## Verbindliche Grenze
 
-Die Vorschau wird aus dem Arbeitsbranch auf GitHub Pages veröffentlicht:
+Dieses Projekt bindet **keinen kostenpflichtigen Website-Baukasten, keine provisionspflichtige Vermittlung und keine fremde Buchungsoberfläche** ein.
 
-`https://alexdermohr.github.io/kerstins-imbiss/`
+- Website: statisches Astro-Projekt
+- Hosting-Ziel: kostenloser Tarif ohne automatische Hochstufung
+- Buchungen: eigener Direktbuchungskern mit Cloudflare Pages Functions und D1
+- Zahlung: Überweisung oder vor Ort; keine Karten- oder Kontodaten auf der Website
+- Rückfallweg: Telefon und E-Mail
 
-Sie ist als Vorschau gekennzeichnet, für Suchmaschinen gesperrt und enthält keine echte Verfügbarkeit.
+Die technische Richtlinie steht in [`COST-POLICY.md`](COST-POLICY.md) und wird durch CI geprüft.
 
-## Stand
+## Buchungsmodi
 
-Die Website läuft zunächst im **Vorschau-Modus**. Das integrierte Buchungsmodul ist ein klar gekennzeichneter Demo-Adapter und speichert keine Buchungen. Für den Produktivbetrieb wird ein externes PMS beziehungsweise eine Buchungsmaschine wie Sirvoy oder Beds24 über Umgebungsvariablen angeschlossen.
+```env
+PUBLIC_BOOKING_MODE=demo|direct|off
+```
+
+- `demo`: prüfbare Vorschau, keine Speicherung
+- `direct`: eigene Verfügbarkeitsprüfung und Reservierungsannahme
+- `off`: nur Telefon und E-Mail
 
 ## Entwicklung
 
 ```bash
-npm install
+npm ci
+npm run verify
 npm run dev
-npm run check
-npm run build
 ```
 
-## Buchungssystem
+## Kostenloser Produktivbetrieb
 
-```env
-PUBLIC_BOOKING_PROVIDER=demo|sirvoy|beds24|off
-PUBLIC_BOOKING_URL=https://…
-PUBLIC_BOOKING_EMBED_URL=https://…
-```
+Siehe [`docs/free-booking-setup.md`](docs/free-booking-setup.md). Konto und Buchungsdatenbank müssen Kerstin beziehungsweise dem Betrieb gehören. Gastdaten dürfen nie im öffentlichen Repository oder in CI-Logs landen.
 
-Gäste- und Zahlungsdaten gehören niemals in dieses Repository. Der Anbieteraccount muss Kerstin beziehungsweise dem Betrieb gehören.
+## Vor Freigabe
 
-## Veröffentlichung
-
-- `PUBLIC_SITE_MODE=preview`: `noindex`, Demo-Hinweise sichtbar
-- `PUBLIC_SITE_MODE=production`: Indexierung möglich, Vorschauhinweise ausgeblendet
-- `PUBLIC_BASE_PATH`: Unterpfad für GitHub Pages; bei eigener Domain `/`
-
-Vor der Produktionsfreigabe müssen Preise, Ausstattung, Buchungsbedingungen, Rechtstexte und Bilder von Kerstin bestätigt werden.
+Preise, Zimmerausstattung, Check-in, Stornierung, automatische Bestätigung, Datenschutz, Impressum und Fotos müssen abschließend bestätigt werden.
 
 ## Rechte
 

@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, feat/initial-redesign]
   pull_request:
 
 permissions:
@@ -16,11 +16,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-audit --no-fund
-      - run: npm run check
-      - run: npm run build
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run verify
         env:
           PUBLIC_SITE_MODE: preview
           PUBLIC_SITE_URL: https://example.invalid
           PUBLIC_BASE_PATH: /
-          PUBLIC_BOOKING_PROVIDER: demo
+          PUBLIC_BOOKING_MODE: demo

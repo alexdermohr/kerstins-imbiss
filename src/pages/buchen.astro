@@ -5,19 +5,111 @@ import { booking } from "../lib/booking";
 import { rooms } from "../data/rooms";
 import { withBase } from "../lib/url";
 ---
-<BaseLayout title="Zimmer buchen" description="Verfügbarkeit für Kerstins Pension prüfen und Zimmer buchen.">
-  <header class="page-hero"><p class="eyebrow">Zimmer finden</p><h1>Verfügbarkeit prüfen</h1><p class="lead">Die Buchungsoberfläche ist technisch vorbereitet. Im Vorschau-Modus werden keine Reservierungen gespeichert.</p></header>
-  <div class="booking-band"><BookingSearch /></div>
-  <section class="section section-white">
-    {booking.isDemo ? (
-      <div class="booking-shell">
-        <div><p class="notice"><strong>Demo-Modus:</strong> Die folgenden Ergebnisse dienen nur der Gestaltung und sind keine Verfügbarkeitszusage.</p><div class="room-grid">{rooms.map((room) => <article class="booking-card"><span class="pill">Demo: verfügbar</span><h2>{room.name}</h2><p>{room.bed} · bis {room.guests} Gäste</p><strong>{room.price}</strong><p><a class="button" href={withBase("/kontakt/")}>Unverbindlich anfragen</a></p></article>)}</div></div>
-        <aside class="info-card"><h2>Automatisierung</h2><p>Nach Auswahl des PMS ersetzt dessen Buchungsmaschine diesen Demo-Bereich.</p><ul><li>Live-Verfügbarkeit</li><li>automatische Bestätigung</li><li>Storno- und Preisregeln</li><li>späterer Portalabgleich</li></ul></aside>
-      </div>
-    ) : booking.embedUrl ? (
-      <div class="booking-shell"><iframe class="booking-frame" title="Buchungssystem" src={booking.embedUrl}></iframe><aside class="info-card"><h2>Direkt buchen</h2><p>Verfügbarkeit und Preise stammen aus dem angebundenen Buchungssystem.</p><a href={booking.url || booking.embedUrl}>Buchung in neuem Fenster öffnen</a></aside></div>
-    ) : (
-      <div class="content"><h2>Zum Buchungssystem</h2><p>Verfügbarkeit und Preise werden beim Anbieter geprüft.</p><a class="button" href={booking.url}>Buchung öffnen</a></div>
-    )}
-  </section>
+<BaseLayout title="Direkt buchen" description="Zimmer provisionsfrei direkt bei Kerstins Pension reservieren.">
+  <header class="page-hero"><p class="eyebrow">Ohne Vermittler</p><h1>Direkt bei Kerstin buchen</h1><p class="lead">Keine Provision, kein fremdes Buchungsfenster und keine Online-Zahlungsdaten. Zahlung per Überweisung oder vor Ort.</p></header>
+  {booking.mode === "off" ? (
+    <section class="section section-white"><div class="content"><h2>Direkt anfragen</h2><p><a class="button" href={withBase("/kontakt/")}>Telefon und E-Mail</a></p></div></section>
+  ) : (
+    <>
+      <div class="booking-band"><BookingSearch /></div>
+      <section class="section section-white">
+        {booking.isDemo && <p class="notice"><strong>Vorschau:</strong> Es wird nichts gespeichert und keine echte Verfügbarkeit zugesagt.</p>}
+        <p id="booking-status" class="notice" role="status">Bitte Reisedaten prüfen.</p>
+        <div class="booking-shell">
+          <div id="booking-rooms" class="room-grid">
+            {rooms.map((room) => <label class="booking-card"><input type="checkbox" value={room.id} disabled /><span class="pill">Noch nicht geprüft</span><h2>{room.name}</h2><p>{room.bed} · bis {room.guests} Gäste</p><strong>{room.price}</strong></label>)}
+          </div>
+          <aside class="info-card">
+            <h2>Reservierungsdaten</h2>
+            <form id="reservation-form">
+              <input type="hidden" name="arrival" /><input type="hidden" name="departure" /><input type="hidden" name="guests" /><input type="hidden" name="formStartedAt" />
+              <label hidden>Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+              <p><label>Name<br /><input name="name" required minlength="2" maxlength="100" /></label></p>
+              <p><label>E-Mail<br /><input name="email" type="email" required maxlength="180" /></label></p>
+              <p><label>Telefon, optional<br /><input name="phone" maxlength="60" /></label></p>
+              <p><label><input name="breakfast" type="checkbox" /> Frühstück dazubuchen</label></p>
+              <p><label>Nachricht, optional<br /><textarea name="message" rows="4" maxlength="1000"></textarea></label></p>
+              <button class="button" type="submit" disabled>Direkt reservieren</button>
+            </form>
+            <p>Die Summe ist zunächst eine Schätzung. Standardstatus ist „pending“, bis Kerstin bestätigt.</p>
+          </aside>
+        </div>
+      </section>
+    </>
+  )}
 </BaseLayout>
+{booking.mode !== "off" && (
+<script define:vars={{ mode: booking.mode }}>
+  const searchForm = document.querySelector("[data-booking-search]");
+  const reservationForm = document.querySelector("#reservation-form");
+  const status = document.querySelector("#booking-status");
+  const roomContainer = document.querySelector("#booking-rooms");
+  const submit = reservationForm?.querySelector('button[type="submit"]');
+  const hidden = (name, value) => {
+    const input = reservationForm?.querySelector(`input[name="${name}"]`);
+    if (input) input.value = value;
+  };
+  hidden("formStartedAt", String(Date.now()));
+
+  const showRooms = (available, suggested) => {
+    const suggestion = new Set(suggested);
+    roomContainer?.querySelectorAll("label").forEach((card) => {
+      const input = card.querySelector("input");
+      const pill = card.querySelector(".pill");
+      const room = available.find((item) => item.id === input?.value);
+      if (!input || !pill || !room) return;
+      input.disabled = !room.available;
+      input.checked = room.available && suggestion.has(room.id);
+      pill.textContent = room.available ? "Frei" : "Belegt";
+    });
+  };
+
+  async function check(values) {
+    hidden("arrival", values.arrival); hidden("departure", values.departure); hidden("guests", values.guests);
+    if (mode === "demo") {
+      const available = Array.from(roomContainer?.querySelectorAll("input") || []).map((input) => ({ id: input.value, available: true }));
+      showRooms(available, available.slice(0, Math.ceil(Number(values.guests) / 2)).map((room) => room.id));
+      status.textContent = "Vorschau: Es wird nichts gespeichert.";
+      if (submit) submit.disabled = false;
+      return;
+    }
+    status.textContent = "Verfügbarkeit wird geprüft …";
+    const response = await fetch(`../api/reservations?${new URLSearchParams(values)}`);
+    const data = await response.json();
+    if (!response.ok || !data.ok) throw new Error(data.error || "Prüfung fehlgeschlagen.");
+    showRooms(data.rooms, data.suggestedRoomIds);
+    status.textContent = data.canAccommodate ? `${data.nights} Nächte: passende Zimmer sind frei.` : "Nicht genug Zimmer frei.";
+    if (submit) submit.disabled = !data.canAccommodate;
+  }
+
+  searchForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    check(Object.fromEntries(new FormData(searchForm))).catch((error) => { status.textContent = error.message; });
+  });
+
+  reservationForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (mode === "demo") { status.textContent = "Vorschau abgeschlossen: nichts gespeichert."; return; }
+    const data = new FormData(reservationForm);
+    const payload = {
+      arrival: data.get("arrival"), departure: data.get("departure"), guests: Number(data.get("guests")),
+      roomIds: Array.from(roomContainer?.querySelectorAll("input:checked") || []).map((input) => input.value),
+      breakfast: data.get("breakfast") === "on", website: data.get("website"),
+      formStartedAt: Number(data.get("formStartedAt")), idempotencyKey: crypto.randomUUID().replaceAll("-", ""),
+      guest: { name: data.get("name"), email: data.get("email"), phone: data.get("phone"), message: data.get("message") },
+    };
+    submit.disabled = true; status.textContent = "Reservierung wird gespeichert …";
+    try {
+      const response = await fetch("../api/reservations", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.error || "Reservierung fehlgeschlagen.");
+      const amount = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(result.estimatedTotalCents / 100);
+      status.textContent = `Referenz ${result.reference} · Status ${result.status} · geschätzt ${amount}.`;
+      reservationForm.reset();
+    } catch (error) {
+      status.textContent = error.message;
+      submit.disabled = false;
+    }
+  });
+</script>
+)}

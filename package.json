@@ -1,14 +1,20 @@
 {
   "name": "kerstins-imbiss",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "test": "node --test tests/*.test.mjs",
+    "check:policy": "node scripts/check-no-paid-booking.mjs",
+    "verify": "npm run check:policy && npm test && npm run check && npm run build"
   },
   "dependencies": {
     "astro": "^5.0.0"
