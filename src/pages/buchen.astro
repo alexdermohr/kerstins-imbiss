@@ -33,7 +33,7 @@ const apiUrl = withBase("/api/reservations");
             {rooms.map((room) => <label class="booking-card"><input type="checkbox" value={room.id} disabled /><span class="pill">Noch nicht geprüft</span><h2>{room.name}</h2><p>{room.bed} · bis {room.guests} Gäste</p><strong>{room.price}</strong></label>)}
           </div>
           <aside class="info-card">
-            <h2>Reservierungsdaten</h2>
+            <h2 class="reservation-title">Reservierungsdaten</h2>
             <form id="reservation-form" class="reservation-form">
               <input type="hidden" name="arrival" /><input type="hidden" name="departure" /><input type="hidden" name="guests" /><input type="hidden" name="formStartedAt" /><input type="hidden" name="idempotencyKey" />
               <label class="honeypot-field" aria-hidden="true">Zusatzangabe<input name="reservationContext" tabindex="-1" autocomplete="off" inputmode="none" /></label>
