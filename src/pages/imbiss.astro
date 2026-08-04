@@ -1,16 +1,53 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import menu from "../data/menu.json";
 import { site } from "../data/site";
 import { withBase } from "../lib/url";
-const dishes = [
-  ["Regionales Schweineschnitzel", "Preis folgt"],
-  ["Hausgemachte Sülze", "Preis folgt"],
-  ["Frühstück", "ab 10 € – zu bestätigen"],
-  ["Tagesgericht", "wechselnd"],
-];
 ---
 <BaseLayout title="Imbiss & Speisekarte" description="Regionale Küche, Frühstück und Gruppenbewirtung direkt an der B169 bei Döbeln.">
-  <header class="page-hero"><p class="eyebrow">Essen an der B169</p><h1>Hausmannskost ohne Umwege</h1><p class="lead">Frühstück, warme Küche und persönliche Bewirtung – für Stammgäste, Durchreisende und Gruppen.</p></header>
-  <section class="section section-white"><div class="section-header"><div><p class="eyebrow">Arbeitsstand</p><h2>Speisekarte</h2></div><p>Die neue Website zeigt Gerichte später als gut lesbaren Webtext. Preise werden einmal zentral gepflegt, nicht als Foto einer Papierkarte.</p></div><div class="menu-grid"><article class="menu-card"><h3>Klassiker</h3><ul class="menu-list">{dishes.map(([dish, price]) => <li><span>{dish}</span><strong>{price}</strong></li>)}</ul></article><article class="menu-card"><h3>Öffnungszeiten</h3>{site.openingHours.map((entry) => <p><strong>{entry.days}</strong><br />{entry.times.join(" · ")}</p>)}</article><article class="menu-card"><h3>Vorbestellen</h3><p>Für Reisegruppen bis 20 Personen sowie kleine Feiern bis etwa 30 Personen.</p><a class="button" href={`tel:${site.phoneHref}`}>Jetzt anrufen</a></article></div></section>
-  <section class="section section-dark"><div class="content"><p class="eyebrow">Feiern & Gruppen</p><h2>Persönlich abstimmen statt Paket von der Stange</h2><p>Familienfeier, Betriebsrunde, Klassentreffen oder Reisegruppe: Kerstin stimmt Essen, Zeit und Umfang direkt mit den Gästen ab.</p><a class="button button-light" href={withBase("/kontakt/")}>Termin anfragen</a></div></section>
+  <header class="page-mast page-mast-imbiss">
+    <div class="page-mast-copy"><p class="eyebrow">Essen an der B169</p><h1 class="mast-title"><span>Hausmannskost</span><span>ohne Umwege</span></h1><p class="lead">Frühstück, warme Küche und persönliche Bewirtung – für Stammgäste, Durchreisende und Gruppen.</p><div class="hero-actions"><a class="button" href={`tel:${site.phoneHref}`}>Vorbestellen</a><a class="button button-ghost-dark" href={withBase("/kontakt/")}>Feier anfragen</a></div></div>
+    <div class="food-collage"><img class="food-main" src={withBase("/images/ofen.webp")} alt="Ofen und Küche in Kerstins Imbiss" width="1350" height="1800" fetchpriority="high" /><img class="food-float" src={withBase("/images/dessert.webp")} alt="Dessert aus Kerstins Küche" width="1350" height="1800" /><span class="image-label">Persönlich gekocht</span></div>
+  </header>
+
+  <section class="section menu-section" id="speisekarte">
+    <div class="menu-intro">
+      <div><p class="eyebrow">Frühstück · Imbiss · Hausmannskost</p><h2>Speisekarte</h2></div>
+      <p>Die fotografierte Karte der bisherigen Website ist hier vollständig als klarer Webtext aufbereitet – gut lesbar auf Handy, Tablet und Papier.</p>
+    </div>
+    <nav class="menu-jump" aria-label="Bereiche der Speisekarte">
+      {menu.categories.map((category) => <a href={`#${category.id}`}>{category.title}</a>)}
+    </nav>
+    <div class="menu-catalog">
+      {menu.categories.map((category) => (
+        <section class:list={["menu-category", category.wide && "menu-category-wide"]} id={category.id}>
+          <header class="menu-category-heading">
+            <div><p class="eyebrow">Speisekarte</p><h3>{category.title}</h3>{category.subtitle && <p>{category.subtitle}</p>}</div>
+            <span>{category.items.length} Angebote</span>
+          </header>
+          <div class="menu-items">
+            {category.items.map((item) => (
+              <div class="menu-item">
+                <div><strong>{item.name}</strong>{item.detail && <small>{item.detail}</small>}</div>
+                <b>{item.price}</b>
+              </div>
+            ))}
+          </div>
+          {category.note && <p class="menu-category-note">{category.note}</p>}
+        </section>
+      ))}
+    </div>
+    <p class="menu-source-note"><strong>Preisstand:</strong> {menu.sourceNote}</p>
+  </section>
+
+  <section class="section imbiss-story">
+    <div class="imbiss-story-media"><img src={withBase("/images/terrasse.webp")} alt="Blumen und Terrasse bei Kerstins Imbiss" width="1013" height="1800" loading="lazy" /></div>
+    <div class="imbiss-story-copy"><p class="eyebrow">Seit 1993</p><h2>Ein fester Halt an der B169</h2><p>Früh los, bodenständig kochen, Gäste persönlich kennen: Der Imbiss ist kein anonymes Schnellrestaurant. Kerstin stimmt Vorbestellungen, Gruppen und kleine Feiern direkt ab.</p><div class="hours-list">{site.openingHours.map((entry) => <div class="hours-row"><strong>{entry.days}</strong><span>{entry.times.join(" · ")}</span></div>)}</div><a class="button button-secondary" href={`tel:${site.phoneHref}`}>Telefon {site.phoneDisplay}</a></div>
+  </section>
+
+  <section class="section group-section">
+    <div class="section-heading centered-heading"><p class="eyebrow">Feiern & Gruppen</p><h2>Persönlich abstimmen statt Paket von der Stange</h2><p>Für kleine Reisegesellschaften, Familien-, Betriebsfeiern und Klassentreffen.</p></div>
+    <div class="group-grid"><article><strong>bis 20</strong><h3>Reisegruppen</h3><p>Bewirtung auf Vorbestellung und mit abgestimmtem Zeitplan.</p></article><article><strong>ca. 30</strong><h3>Feiern</h3><p>Familienfeiern, Betriebsrunden und Klassentreffen nach Vereinbarung.</p></article><article><strong>direkt</strong><h3>Absprechen</h3><p>Menü, Uhrzeit und Umfang werden persönlich mit Kerstin geklärt.</p></article></div>
+    <div class="center-actions"><a class="button" href={withBase("/kontakt/")}>Termin anfragen</a></div>
+  </section>
 </BaseLayout>

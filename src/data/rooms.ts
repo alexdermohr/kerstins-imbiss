@@ -5,6 +5,8 @@ export const rooms = [
     bed: "zwei Einzelbetten",
     guests: 2,
     price: "ab 40 € pro Person",
+    image: "/images/zimmer-1.webp",
+    imageAlt: "Einblick in Doppelzimmer 1 der Pension",
     facts: ["eigenes Bad", "Gemeinschaftsküche", "Frühstück zubuchbar"],
   },
   {
@@ -13,7 +15,9 @@ export const rooms = [
     bed: "zwei Einzelbetten",
     guests: 2,
     price: "ab 40 € pro Person",
-    facts: ["eigenes Bad", "Gemeinschaftsküche", "geeignet für Monteure"],
+    image: "/images/zimmer-2.webp",
+    imageAlt: "Einblick in Doppelzimmer 2 der Pension",
+    facts: ["eigenes Bad", "Gemeinschaftsküche", "gut für zwei Einzelreisende"],
   },
   {
     id: "zimmer-3",
@@ -21,6 +25,8 @@ export const rooms = [
     bed: "ein Doppelbett",
     guests: 2,
     price: "ab 40 € pro Person",
-    facts: ["eigenes Bad", "Gemeinschaftsküche", "ruhige Übernachtung"],
+    image: "/images/zimmer-3.webp",
+    imageAlt: "Einblick in Doppelzimmer 3 der Pension",
+    facts: ["eigenes Bad", "Gemeinschaftsküche", "Doppelbett"],
   },
 ] as const;

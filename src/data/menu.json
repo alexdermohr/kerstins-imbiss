@@ -1,0 +1,243 @@
+{
+  "sourceNote": "Stand laut fotografierter Speisekarte der bisherigen Website. Handschriftlich aktualisierte Preise wurden übernommen. Änderungen und Irrtümer vorbehalten.",
+  "categories": [
+    {
+      "id": "fruehstueck",
+      "title": "Frühstück",
+      "subtitle": "Du hast Hunger? Frühstücke bei uns – Eier, Schinken und alles, was sonst dazu gehört.",
+      "wide": true,
+      "items": [
+        {
+          "name": "½ belegtes Brötchen",
+          "detail": "Wurst, Käse, Salate, Hackepeter oder Süßes",
+          "price": "1,80 €"
+        },
+        {
+          "name": "Spiegelei auf Brot",
+          "price": "5,50 €"
+        },
+        {
+          "name": "Spiegelei dazu Butterbrötchen",
+          "price": "4,50 €"
+        },
+        {
+          "name": "Rührei dazu Butterbrötchen",
+          "price": "5,90 €"
+        },
+        {
+          "name": "„Strammer Max“ auf Brot",
+          "price": "6,20 €"
+        },
+        {
+          "name": "„Strammer Max“ mit Käse auf Brot",
+          "price": "6,90 €"
+        },
+        {
+          "name": "Teller Soljanka mit Brötchen",
+          "price": "6,50 €"
+        },
+        {
+          "name": "Tasse Soljanka mit Brötchen",
+          "price": "4,90 €"
+        },
+        {
+          "name": "Teller Gulaschsuppe mit Brötchen",
+          "price": "6,90 €"
+        },
+        {
+          "name": "Tasse Gulaschsuppe mit Brötchen",
+          "price": "5,40 €"
+        }
+      ]
+    },
+    {
+      "id": "kaffee",
+      "title": "Kaffee & Co.",
+      "note": "Portion Schlagsahne: + 0,50 €",
+      "items": [
+        {
+          "name": "Tasse Kaffee",
+          "price": "1,80 €"
+        },
+        {
+          "name": "Pott Kaffee",
+          "price": "2,00 €"
+        },
+        {
+          "name": "Glas Tee",
+          "detail": "verschiedene Sorten",
+          "price": "2,00 €"
+        },
+        {
+          "name": "Tasse Kakao",
+          "price": "2,00 €"
+        },
+        {
+          "name": "Pott Kakao",
+          "price": "2,50 €"
+        },
+        {
+          "name": "Tasse Cappuccino",
+          "price": "2,00 €"
+        },
+        {
+          "name": "Pott Cappuccino",
+          "price": "2,50 €"
+        }
+      ]
+    },
+    {
+      "id": "kaffee-to-go",
+      "title": "Kaffee & Co. to go",
+      "items": [
+        {
+          "name": "Becher Kaffee",
+          "detail": "200 ml",
+          "price": "2,00 €"
+        },
+        {
+          "name": "Becher Kaffee",
+          "detail": "300 ml",
+          "price": "2,50 €"
+        },
+        {
+          "name": "Becher Kaffee",
+          "detail": "400 ml",
+          "price": "3,00 €"
+        },
+        {
+          "name": "Becher Cappuccino",
+          "detail": "200 ml",
+          "price": "2,50 €"
+        },
+        {
+          "name": "Becher Cappuccino",
+          "detail": "300 ml",
+          "price": "3,00 €"
+        },
+        {
+          "name": "Becher Cappuccino",
+          "detail": "400 ml",
+          "price": "3,50 €"
+        }
+      ]
+    },
+    {
+      "id": "kleiner-hunger",
+      "title": "Zwischen Frühstück und Gänsebraten",
+      "items": [
+        {
+          "name": "Bockwurst oder Bratwurst mit Brötchen",
+          "price": "3,00 €"
+        },
+        {
+          "name": "Knacker mit Brötchen",
+          "price": "3,90 €"
+        },
+        {
+          "name": "Bulettenbrötchen",
+          "price": "4,00 €"
+        },
+        {
+          "name": "Knoblauchwurst mit Brötchen",
+          "price": "5,10 €"
+        },
+        {
+          "name": "Warmes Eckchen",
+          "detail": "mit Salatgarnitur",
+          "price": "6,90 €"
+        },
+        {
+          "name": "Bulette auf Brot mit Ei",
+          "detail": "mit Salatgarnitur",
+          "price": "6,90 €"
+        },
+        {
+          "name": "Hamburger Schnitzel auf Brot",
+          "detail": "mit einem Ei",
+          "price": "8,00 €"
+        }
+      ]
+    },
+    {
+      "id": "grosser-hunger",
+      "title": "Wenn der große Hunger kommt",
+      "items": [
+        {
+          "name": "Nudeln mit Tomatensoße, Wurst und Käse",
+          "price": "6,90 €"
+        },
+        {
+          "name": "Gulasch mit Nudeln",
+          "price": "8,90 €"
+        },
+        {
+          "name": "Bauernfrühstück",
+          "detail": "mit Salatgarnitur",
+          "price": "8,90 €"
+        },
+        {
+          "name": "Hausgemachte Sülze",
+          "detail": "Remoulade, Bratkartoffeln und Salatgarnitur",
+          "price": "9,50 €"
+        },
+        {
+          "name": "Gulasch mit Knödel und Rotkraut",
+          "price": "10,50 €"
+        },
+        {
+          "name": "Gyros",
+          "detail": "Beilage, Tzatziki und Salatgarnitur",
+          "price": "14,50 €"
+        }
+      ]
+    },
+    {
+      "id": "schnitzelparade",
+      "title": "Schnitzelparade",
+      "wide": true,
+      "items": [
+        {
+          "name": "Schnitzel „Wiener Art“",
+          "detail": "Beilage und Garnitur",
+          "price": "11,50 €"
+        },
+        {
+          "name": "Hamburger Schnitzel",
+          "detail": "ein Ei, Beilage und Garnitur",
+          "price": "12,50 €"
+        },
+        {
+          "name": "Tessiner Schnitzel",
+          "detail": "mit Tomate und Käse überbacken, Beilage und Salatgarnitur",
+          "price": "14,50 €"
+        },
+        {
+          "name": "Zigeunerschnitzel",
+          "detail": "Letschosoße mit Wurst, Beilage und Salatgarnitur",
+          "price": "15,40 €"
+        },
+        {
+          "name": "Schnitzel mit Champignons",
+          "detail": "Beilage und Garnitur",
+          "price": "15,40 €"
+        },
+        {
+          "name": "Cordon bleu",
+          "detail": "Schweineschnitzel mit Schinken-Käse-Füllung, Beilage und Salatgarnitur",
+          "price": "15,90 €"
+        },
+        {
+          "name": "Hähnchenschnitzel",
+          "detail": "Beilage und Salatgarnitur",
+          "price": "10,90 €"
+        },
+        {
+          "name": "Piccata Milanese",
+          "detail": "Putenschnitzel in Parmesanpanade auf Spaghetti mit Tomatensoße",
+          "price": "14,50 €"
+        }
+      ]
+    }
+  ]
+}

@@ -7,13 +7,24 @@ import { withBase } from "../lib/url";
 const apiUrl = withBase("/api/reservations");
 ---
 <BaseLayout title="Direkt buchen" description="Zimmer provisionsfrei direkt bei Kerstins Pension reservieren.">
-  <header class="page-hero"><p class="eyebrow">Ohne Vermittler</p><h1>Direkt bei Kerstin buchen</h1><p class="lead">Keine Provision, kein fremdes Buchungsfenster und keine Online-Zahlungsdaten. Zahlung per Überweisung oder vor Ort.</p></header>
+  <header class="booking-page-mast">
+    <div class="booking-page-copy">
+      <p class="eyebrow">Direkt & provisionsfrei</p>
+      <h1>Zimmer direkt bei Kerstin anfragen</h1>
+      <p class="lead">Reisedaten prüfen, freie Zimmer auswählen und unverbindlich vormerken. Kerstin bestätigt anschließend persönlich.</p>
+      <ul class="trust-list"><li>kein Buchungsportal</li><li>keine Online-Zahlungsdaten</li><li>Zahlung per Überweisung oder vor Ort</li></ul>
+    </div>
+    <aside class="booking-promise">
+      <p class="eyebrow">So funktioniert es</p>
+      <ol><li><span>1</span><div><strong>Termin prüfen</strong><small>Anreise, Abreise und Gästezahl angeben.</small></div></li><li><span>2</span><div><strong>Zimmer wählen</strong><small>Passende freie Zimmer werden vorgeschlagen.</small></div></li><li><span>3</span><div><strong>Bestätigung erhalten</strong><small>Erst Kerstins Rückmeldung macht die Buchung verbindlich.</small></div></li></ol>
+    </aside>
+  </header>
   {booking.mode === "off" ? (
-    <section class="section section-white"><div class="content"><h2>Direkt anfragen</h2><p><a class="button" href={withBase("/kontakt/")}>Telefon und E-Mail</a></p></div></section>
+    <section class="section booking-workspace"><div class="content"><h2>Direkt anfragen</h2><p><a class="button" href={withBase("/kontakt/")}>Telefon und E-Mail</a></p></div></section>
   ) : (
     <>
       <div class="booking-band"><BookingSearch /></div>
-      <section class="section section-white">
+      <section class="section booking-workspace">
         {booking.isDemo && <p class="notice"><strong>Vorschau:</strong> Es wird nichts gespeichert und keine echte Verfügbarkeit zugesagt.</p>}
         <noscript><p class="notice"><strong>JavaScript ist deaktiviert.</strong> Bitte Zimmer telefonisch oder per E-Mail über die <a href={withBase("/kontakt/")}>Kontaktseite</a> anfragen.</p></noscript>
         <p id="booking-status" class="notice" role="status" aria-live="polite">Bitte Reisedaten prüfen.</p>
@@ -22,8 +33,8 @@ const apiUrl = withBase("/api/reservations");
             {rooms.map((room) => <label class="booking-card"><input type="checkbox" value={room.id} disabled /><span class="pill">Noch nicht geprüft</span><h2>{room.name}</h2><p>{room.bed} · bis {room.guests} Gäste</p><strong>{room.price}</strong></label>)}
           </div>
           <aside class="info-card">
-            <h2>Reservierungsdaten</h2>
-            <form id="reservation-form">
+            <h2 class="reservation-title">Reservierungsdaten</h2>
+            <form id="reservation-form" class="reservation-form">
               <input type="hidden" name="arrival" /><input type="hidden" name="departure" /><input type="hidden" name="guests" /><input type="hidden" name="formStartedAt" /><input type="hidden" name="idempotencyKey" />
               <label class="honeypot-field" aria-hidden="true">Zusatzangabe<input name="reservationContext" tabindex="-1" autocomplete="off" inputmode="none" /></label>
               <p><label>Name<br /><input name="name" required minlength="2" maxlength="100" autocomplete="name" /></label></p>

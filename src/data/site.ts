@@ -1,6 +1,7 @@
 export const site = {
   name: "Kerstins B169er Imbiss & Pension",
   shortName: "Kerstins B169er",
+  founded: 1993,
   description:
     "Persönlich übernachten und gut essen in Jahnatal bei Döbeln – direkt an B169 und nahe der A14.",
   owner: "Kerstin Seifert",

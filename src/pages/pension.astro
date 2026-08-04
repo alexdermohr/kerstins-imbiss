@@ -3,10 +3,44 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import BookingSearch from "../components/BookingSearch.astro";
 import RoomCard from "../components/RoomCard.astro";
 import { rooms } from "../data/rooms";
+import { withBase } from "../lib/url";
+const gallery = [
+  ["/images/zimmer-1.webp", "Zimmeransicht in der Pension"],
+  ["/images/zimmer-1-bad.webp", "Badansicht in der Pension"],
+  ["/images/zimmer-2.webp", "Weitere Zimmeransicht in der Pension"],
+  ["/images/zimmer-2-bad.webp", "Weitere Badansicht in der Pension"],
+  ["/images/zimmer-3.webp", "Zimmer mit Doppelbett in der Pension"],
+  ["/images/zimmer-3-bad.webp", "Bad eines Doppelzimmers"],
+] as const;
 ---
 <BaseLayout title="Pension & Zimmer" description="Drei Doppelzimmer mit eigenem Bad, Gemeinschaftsküche und Frühstück bei Döbeln.">
-  <header class="page-hero"><p class="eyebrow">Pension bei Döbeln</p><h1>Klein, persönlich und verkehrsgünstig</h1><p class="lead">Drei Doppelzimmer, eigene Bäder, gemeinsame Küche und Frühstück direkt im Haus.</p></header>
-  <div class="booking-band"><BookingSearch /></div>
-  <section class="section section-white"><div class="section-header"><div><p class="eyebrow">Zimmer</p><h2>Die passende Schlafmöglichkeit</h2></div><p>Die dargestellten Preise und Ausstattungsdetails sind der derzeitige Arbeitsstand und werden vor der Freigabe verbindlich bestätigt.</p></div><div class="room-grid">{rooms.map((room) => <RoomCard room={room} />)}</div></section>
-  <section class="section"><div class="content"><h2>Für wen die Pension passt</h2><div class="info-grid"><div class="info-card"><h3>Monteure & Firmen</h3><p>Getrennte Betten in zwei Zimmern, frühes Frühstück und direkte Verkehrsanbindung.</p></div><div class="info-card"><h3>Durchreisende</h3><p>Kurzer Weg von der A14, Essen im Haus und unkomplizierte persönliche Abstimmung.</p></div><div class="info-card"><h3>Familien & Besucher</h3><p>Mehrere Zimmer und eine Gemeinschaftsküche für gemeinsame Aufenthalte.</p></div><div class="info-card"><h3>Komplette Unterkunft</h3><p>Eine gemeinsame Nutzung aller Zimmer als Ferienwohnung ist grundsätzlich möglich; Preis auf Anfrage.</p></div></div><h2>Ausstattung und Regeln</h2><ul><li>Eigenes Bad je Zimmer</li><li>Gemeinschaftsküche</li><li>Frühstück zubuchbar</li><li>Handtücher und Bettwäsche: vor Freigabe bestätigen</li><li>WLAN, Parken, Haustiere sowie Check-in-Zeiten: vor Freigabe bestätigen</li></ul></div></section>
+  <header class="page-mast page-mast-pension">
+    <div class="page-mast-copy"><p class="eyebrow">Pension bei Döbeln</p><h1 class="mast-title mast-title-long"><span>Klein, persönlich</span><span>und <span class="mast-word">verkehrsgünstig</span></span></h1><p class="lead">Drei Doppelzimmer mit eigenem Bad, gemeinsame Küche und Frühstück direkt im Haus.</p><ul class="trust-list"><li>zwei Zimmer mit Einzelbetten</li><li>ein Zimmer mit Doppelbett</li><li>ab 40 € pro Person</li></ul></div>
+    <div class="page-mast-media"><img src={withBase("/images/zimmer-1.webp")} alt="Einblick in ein Zimmer der Pension" width="1350" height="1800" fetchpriority="high" /><span class="image-label">Drei Zimmer · sechs Schlafplätze</span></div>
+  </header>
+
+  <section class="booking-dock booking-dock-page"><div class="booking-dock-heading"><p class="eyebrow">Direkt anfragen</p><h2>Reisedaten prüfen</h2></div><BookingSearch /><p class="booking-hint">Keine Provision. Eine Anfrage wird erst nach persönlicher Bestätigung verbindlich.</p></section>
+
+  <section class="section section-rooms">
+    <div class="section-heading split-heading"><div><p class="eyebrow">Zimmer</p><h2>Wählen Sie die passende Schlafmöglichkeit</h2></div><p>Alle drei Zimmer besitzen ein eigenes Bad. Eine kleine Gemeinschaftsküche steht den Übernachtungsgästen gemeinsam zur Verfügung.</p></div>
+    <div class="room-grid">{rooms.map((room) => <RoomCard room={room} />)}</div>
+  </section>
+
+  <section class="section gallery-section">
+    <div class="section-heading centered-heading"><p class="eyebrow">Echte Einblicke</p><h2>Zimmer und Bäder</h2><p>Die Bilder stammen aus der bestehenden Pension. Neue, einheitlich fotografierte Aufnahmen können später ohne Umbau ergänzt werden.</p></div>
+    <div class="photo-grid">{gallery.map(([src, alt], index) => <figure class:list={["photo-tile", index === 0 && "photo-tile-large"]}><img src={withBase(src)} alt={alt} width={index === 0 ? 1350 : 300} height={index === 0 ? 1800 : 400} loading="lazy" decoding="async" /></figure>)}</div>
+  </section>
+
+  <section class="section audience-section">
+    <div class="section-heading centered-heading"><p class="eyebrow">Für kurze und längere Aufenthalte</p><h2>Wem die Pension besonders gut passt</h2></div>
+    <div class="audience-grid">
+      <article><span class="audience-icon">01</span><h3>Monteure & Firmen</h3><p>Zwei Zimmer mit getrennten Betten, frühes Frühstück und direkte Verkehrsanbindung.</p></article>
+      <article><span class="audience-icon">02</span><h3>Durchreisende</h3><p>Kurzer Weg von der A14, warmes Essen im Haus und unkomplizierte Abstimmung.</p></article>
+      <article><span class="audience-icon">03</span><h3>Familien & Besucher</h3><p>Mehrere Zimmer und Gemeinschaftsküche für einen Aufenthalt in der Region.</p></article>
+      <article><span class="audience-icon">04</span><h3>Gesamte Unterkunft</h3><p>Alle drei Zimmer können grundsätzlich gemeinsam als Ferienwohnung genutzt werden. Preis auf Anfrage.</p></article>
+    </div>
+    <div class="confirmation-note"><strong>Noch zu bestätigen:</strong><span>WLAN, Parkdetails, Haustiere, verbindliche Check-in-Zeiten sowie Wochen- und Gesamtpreis.</span></div>
+  </section>
+
+  <section class="section direct-cta"><div><p class="eyebrow">Fragen zum Aufenthalt?</p><h2>Direkt mit Kerstin klären</h2><p>Besondere Anreisezeit, Firmenrechnung oder mehrere Zimmer: am schnellsten persönlich.</p></div><div class="hero-actions"><a class="button button-light" href={withBase("/buchen/")}>Zimmer anfragen</a><a class="button button-outline-light" href={withBase("/kontakt/")}>Kontakt</a></div></section>
 </BaseLayout>
